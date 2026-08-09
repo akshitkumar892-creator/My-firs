@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider Hero Animation</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  overflow:hidden;
+  min-height:100vh;
+  background:linear-gradient(#08112b 0%,#101d46 55%,#050814 100%);
+  font-family:Arial,sans-serif;
+  color:white;
+}
+.city{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:32vh;
+  background:
+    repeating-linear-gradient(90deg,#111827 0 55px,#0b1220 55px 90px);
+  clip-path:polygon(
+    0 35%,5% 35%,5% 55%,10% 55%,10% 18%,16% 18%,16% 42%,
+    22% 42%,22% 8%,29% 8%,29% 48%,36% 48%,36% 25%,42% 25%,
+    42% 52%,49% 52%,49% 12%,57% 12%,57% 40%,64% 40%,64% 5%,
+    72% 5%,72% 50%,80% 50%,80% 20%,87% 20%,87% 44%,94% 44%,
+    94% 12%,100% 12%,100% 100%,0 100%
+  );
+}
+.moon{
+  position:absolute;
+  width:90px;height:90px;border-radius:50%;
+  right:12%;top:10%;
+  background:#f8fafc;
+  box-shadow:0 0 45px rgba(255,255,255,.45);
+}
+.title{
+  position:absolute;top:22px;left:0;width:100%;
+  text-align:center;z-index:5;
+  text-shadow:0 0 12px #ef4444;
+}
+.title h1{margin:0;font-size:clamp(24px,6vw,48px)}
+.title p{margin:6px;color:#cbd5e1}
+
+.hero{
+  position:absolute;
+  left:-150px;
+  bottom:30vh;
+  width:90px;height:150px;
+  z-index:4;
+  animation:swing 7s linear infinite;
+}
+.head{
+  position:absolute;left:27px;top:0;
+  width:42px;height:48px;border-radius:48% 48% 45% 45%;
+  background:linear-gradient(135deg,#ef4444,#991b1b);
+  border:3px solid #111827;
+}
+.head:before,.head:after{
+  content:"";position:absolute;top:15px;
+  width:14px;height:8px;background:white;
+  border:2px solid #111827;
+  transform:skew(-15deg);
+}
+.head:before{left:5px}
+.head:after{right:5px;transform:skew(15deg)}
+
+.body{
+  position:absolute;left:22px;top:42px;
+  width:52px;height:62px;border-radius:18px 18px 12px 12px;
+  background:linear-gradient(#dc2626 0 55%,#1d4ed8 55%);
+  border:3px solid #111827;
+}
+.spider{
+  position:absolute;left:18px;top:20px;
+  color:#111827;font-size:22px;font-weight:bold;
+}
+.arm,.leg{
+  position:absolute;width:12px;border-radius:10px;
+  border:3px solid #111827;
+  transform-origin:top center;
+}
+.arm{height:58px;top:48px;background:#dc2626}
+.arm.left{left:12px;transform:rotate(48deg)}
+.arm.right{right:10px;transform:rotate(-55deg)}
+.leg{height:58px;top:95px;background:#1d4ed8}
+.leg.left{left:25px;transform:rotate(25deg)}
+.leg.right{left:50px;transform:rotate(-25deg)}
+
+.web{
+  position:absolute;
+  left:54%;
+  top:-45vh;
+  width:2px;height:45vh;
+  background:rgba(255,255,255,.8);
+  transform-origin:top;
+  animation:webdrop 7s linear infinite;
+  z-index:3;
+}
+@keyframes swing{
+  0%{left:-150px;bottom:28vh;transform:rotate(8deg)}
+  18%{left:15%;bottom:52vh;transform:rotate(-8deg)}
+  42%{left:42%;bottom:62vh;transform:rotate(10deg)}
+  68%{left:70%;bottom:45vh;transform:rotate(-10deg)}
+  88%{left:92%;bottom:62vh;transform:rotate(8deg)}
+  100%{left:110%;bottom:30vh;transform:rotate(-5deg)}
+}
+@keyframes webdrop{
+  0%,12%{opacity:0;transform:scaleY(0)}
+  20%,80%{opacity:1;transform:scaleY(1)}
+  90%,100%{opacity:0;transform:scaleY(0)}
+}
+.web:after{
+  content:"";
+  position:absolute;bottom:-8px;left:-5px;
+  width:12px;height:12px;border-radius:50%;
+  background:white;
+}
+.instructions{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  z-index:6;padding:10px 16px;border-radius:999px;
+  background:rgba(0,0,0,.5);color:#e2e8f0;
+  font-size:13px;text-align:center;white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+
+<div class="title">
+  <h1>🕷️ SPIDER HERO</h1>
+  <p>My first CSS animation project</p>
+</div>
+
+<div class="web"></div>
+
+<div class="hero">
+  <div class="head"></div>
+  <div class="body"><div class="spider">✦</div></div>
+  <div class="arm left"></div>
+  <div class="arm right"></div>
+  <div class="leg left"></div>
+  <div class="leg right"></div>
+</div>
+
+<div class="city"></div>
+
+<div class="instructions">
+  Watch the hero swing across the city 🌃
+</div>
+
+</body>
+</html>
